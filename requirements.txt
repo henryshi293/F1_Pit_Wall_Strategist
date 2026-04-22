@@ -1,0 +1,14 @@
+# Pit Wall Strategist - Month 1 dependencies
+# Python 3.10+ recommended
+
+# Core data engine
+fastf1>=3.3.0          # F1 telemetry/timing/weather API wrapper
+pandas>=2.0.0          # DataFrame engine (FastF1 returns pandas)
+numpy>=1.24.0
+pyarrow>=14.0.0        # Parquet I/O (fast columnar storage)
+
+# Used later (Month 2 / Month 3) - installing now to avoid env churn
+scikit-learn>=1.4.0    # Random Forest / XGBoost baseline
+matplotlib>=3.8.0      # Quick diagnostic plots
+seaborn>=0.13.0
+jupyter>=1.0.0         # Notebooks for exploration
