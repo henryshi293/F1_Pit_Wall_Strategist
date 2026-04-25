@@ -1,8 +1,8 @@
-# Pit Wall Strategist — Month 1 Pipeline
+# Formula 1 Pit Wall Strategist
 
 Telemetry ingestion pipeline for the F1 Pit Wall Strategist project. This module handles Month 1, Step 1: pulling and caching 2020–2025 race data via the FastF1 library.
 
-## What this does
+## Project Overview
 
 1. Enumerates every race in each target season.
 2. Downloads laps, telemetry, and weather from the F1 timing API (via FastF1).
@@ -105,13 +105,6 @@ After ingestion, every row in `all_laps.parquet` represents one lap driven by on
 | `TrackStatus` | Yellow flags, SC, VSC, red (used for pruning in Step 2) |
 | `AirTemp`, `TrackTemp`, `Humidity`, `Rainfall` | Weather at lap start |
 
-## What's NOT in here yet (coming in Step 2)
-
-- SC / VSC / in-lap / out-lap pruning
-- Fuel-corrected lap times
-- Stint-level indexing for degradation curves
-
-Those live in Step 2 — the "clean pace baseline" deliverable.
 
 ## Troubleshooting
 
