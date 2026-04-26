@@ -4,15 +4,18 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="09220917-e32b-4476-8536-f7301800f331" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/scripts/run_clean.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/scripts/smoke_test_cleaning.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/pipeline/clean.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/pipeline/diagnostics.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/pipeline/fuel.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/pipeline/pruning.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/F1_Pit_Wall_Strategist.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/F1_Pit_Wall_Strategist.iml" afterDir="false" />
+    <list default="true" id="09220917-e32b-4476-8536-f7301800f331" name="Changes" comment="Update clean.py and pruning.py to resolve problems of invalid tire compound cateogries. Ready to proceed to Stage 2">
+      <change afterPath="$PROJECT_DIR$/scripts/run_cliff.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scripts/run_train.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scripts/smoke_test_cliff.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scripts/smoke_test_training.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/models/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/models/cliff.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/models/cliff_eval.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/models/evaluate.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/models/features.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/models/split.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/models/train.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
     </list>
@@ -58,12 +61,13 @@
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
     "git-widget-placeholder": "master",
-    "last_opened_file_path": "C:/Users/henry/PycharmProjects/F1_Pit_Wall_Strategist/scripts",
+    "last_opened_file_path": "C:/Users/henry/PycharmProjects/F1_Pit_Wall_Strategist/src/models",
     "settings.editor.selected.configurable": "org.jetbrains.plugins.github.ui.GithubSettingsConfigurable"
   }
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\henry\PycharmProjects\F1_Pit_Wall_Strategist\src\models" />
       <recent name="C:\Users\henry\PycharmProjects\F1_Pit_Wall_Strategist\scripts" />
       <recent name="C:\Users\henry\PycharmProjects\F1_Pit_Wall_Strategist\src\pipeline" />
       <recent name="C:\Users\henry\PycharmProjects\F1_Pit_Wall_Strategist" />
@@ -84,6 +88,15 @@
       <option name="presentableId" value="Default" />
       <updated>1776836635640</updated>
     </task>
+    <task id="LOCAL-00001" summary="Update clean.py and pruning.py to resolve problems of invalid tire compound cateogries. Ready to proceed to Stage 2">
+      <option name="closed" value="true" />
+      <created>1777152398815</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1777152398815</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -123,5 +136,9 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Update clean.py and pruning.py to resolve problems of invalid tire compound cateogries. Ready to proceed to Stage 2" />
+    <option name="LAST_COMMIT_MESSAGE" value="Update clean.py and pruning.py to resolve problems of invalid tire compound cateogries. Ready to proceed to Stage 2" />
   </component>
 </project>
