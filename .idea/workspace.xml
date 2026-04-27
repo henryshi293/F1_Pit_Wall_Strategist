@@ -4,20 +4,18 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="09220917-e32b-4476-8536-f7301800f331" name="Changes" comment="Update clean.py and pruning.py to resolve problems of invalid tire compound cateogries. Ready to proceed to Stage 2">
-      <change afterPath="$PROJECT_DIR$/scripts/run_cliff.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/scripts/run_train.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/scripts/smoke_test_cliff.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/scripts/smoke_test_training.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/models/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/models/cliff.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/models/cliff_eval.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/models/evaluate.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/models/features.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/models/split.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/models/train.py" afterDir="false" />
+    <list default="true" id="09220917-e32b-4476-8536-f7301800f331" name="Changes" comment="Stage 2: Introduced machine learning. Built random forest regressors and a cliff prediction pipeline based on the dataset from Stage 1.">
+      <change afterPath="$PROJECT_DIR$/scripts/run_engineer.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scripts/smoke_test_engineer.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/engineer/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/engineer/engineer.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/engineer/formatting.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/engineer/gemini_client.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/engineer/projection.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/engineer/race_context.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/engineer/stint_state.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -34,21 +32,21 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "henryshi293"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;henryshi293&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/henryshi293/F1_Pit_Wall_Strategist.git",
-    "accountId": "75831523-4c85-48f4-a667-a816e3e65ad0"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/henryshi293/F1_Pit_Wall_Strategist.git&quot;,
+    &quot;accountId&quot;: &quot;75831523-4c85-48f4-a667-a816e3e65ad0&quot;
   }
-}]]></component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 1
-}]]></component>
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 1
+}</component>
   <component name="ProjectId" id="3ChT7fjWBXKSGwzU3iE7uTGRsaK" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -61,14 +59,15 @@
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
     "git-widget-placeholder": "master",
-    "last_opened_file_path": "C:/Users/henry/PycharmProjects/F1_Pit_Wall_Strategist/src/models",
+    "last_opened_file_path": "C:/Users/henry/PycharmProjects/F1_Pit_Wall_Strategist/src",
     "settings.editor.selected.configurable": "org.jetbrains.plugins.github.ui.GithubSettingsConfigurable"
   }
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
-      <recent name="C:\Users\henry\PycharmProjects\F1_Pit_Wall_Strategist\src\models" />
+      <recent name="C:\Users\henry\PycharmProjects\F1_Pit_Wall_Strategist\src" />
       <recent name="C:\Users\henry\PycharmProjects\F1_Pit_Wall_Strategist\scripts" />
+      <recent name="C:\Users\henry\PycharmProjects\F1_Pit_Wall_Strategist\src\models" />
       <recent name="C:\Users\henry\PycharmProjects\F1_Pit_Wall_Strategist\src\pipeline" />
       <recent name="C:\Users\henry\PycharmProjects\F1_Pit_Wall_Strategist" />
     </key>
@@ -96,7 +95,15 @@
       <option name="project" value="LOCAL" />
       <updated>1777152398815</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="Stage 2: Introduced machine learning. Built random forest regressors and a cliff prediction pipeline based on the dataset from Stage 1.">
+      <option name="closed" value="true" />
+      <created>1777175841431</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1777175841431</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -139,6 +146,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Update clean.py and pruning.py to resolve problems of invalid tire compound cateogries. Ready to proceed to Stage 2" />
-    <option name="LAST_COMMIT_MESSAGE" value="Update clean.py and pruning.py to resolve problems of invalid tire compound cateogries. Ready to proceed to Stage 2" />
+    <MESSAGE value="Stage 2: Introduced machine learning. Built random forest regressors and a cliff prediction pipeline based on the dataset from Stage 1." />
+    <option name="LAST_COMMIT_MESSAGE" value="Stage 2: Introduced machine learning. Built random forest regressors and a cliff prediction pipeline based on the dataset from Stage 1." />
   </component>
 </project>
