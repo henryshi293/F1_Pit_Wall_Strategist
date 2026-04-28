@@ -14,4 +14,6 @@ seaborn>=0.13.0
 jupyter>=1.0.0         # Notebooks for exploration
 
 google-genai>=0.3.0    # Gemini API SDK (replaces deprecated google-generativeai)
-# streamlit>=1.30.0
+streamlit>=1.30.0      # Dashboard UI
+altair>=5.0.0          # Chart rendering for Streamlit (cliff overlay, baseline ref)
+
