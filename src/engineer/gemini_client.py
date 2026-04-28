@@ -49,6 +49,15 @@ SYSTEM_PROMPT = textwrap.dedent("""\
     - When the cliff projection says "no cliff in horizon", DO NOT claim
       the tire is about to fall off. Frame the advice as continuing the
       stint.
+    - When the cliff projection says "already crossed", the cliff is in
+      the PAST, not the future. Treat the tire as already dead — the
+      driver has been losing pace and needs to box. Don't say "cliff in
+      N laps"; say something like "tire is gone" or "we should have
+      boxed laps ago".
+    - When a future cliff is projected, recommend a pit window AROUND
+      the projected cliff lap, not necessarily ON the cliff lap.
+      The confidence window is wide (~±4 laps); don't claim the cliff
+      lap is exact.
     - Be terse. No preamble, no sign-off, no "Hope this helps".
     - When the user is asking about a 2024 or 2025 event, treat it as a
       historical event, not a live race. Use past tense for what
@@ -70,13 +79,26 @@ def build_user_prompt(
     Gemini retrieved context (from our model + featured data) instead
     of relying on its general F1 knowledge.
     """
-    # Frame the cliff section to be unambiguous when there's no cliff
-    if cliff_projection.projected_cliff_lap is not None:
+    # Frame the cliff section to clearly distinguish three regimes:
+    #   1. Already past the cliff       -> tire is dead, urgent box
+    #   2. Future cliff projected       -> plan a pit window
+    #   3. No cliff in horizon          -> stint is healthy, push
+    if cliff_projection.already_at_cliff:
+        cliff_section = (
+            f"  - CLIFF: already crossed. Tire is in the degraded regime NOW.\n"
+            f"  - Current degradation ({cliff_projection.seed_lap_delta:+.3f}s) is "
+            f"past the {cliff_projection.abs_delta_threshold:.1f}s cliff threshold "
+            f"for {stint_state.compound}.\n"
+            f"  - Pace will continue to decline if we stay out."
+        )
+    elif cliff_projection.projected_cliff_lap is not None:
         cliff_section = (
             f"  - Projected cliff: lap {cliff_projection.projected_cliff_lap} "
             f"({cliff_projection.laps_to_cliff} laps from now)\n"
             f"  - Confidence window: laps {cliff_projection.confidence_window[0]}–"
-            f"{cliff_projection.confidence_window[1]}"
+            f"{cliff_projection.confidence_window[1]}\n"
+            f"  - Cliff threshold for {stint_state.compound}: "
+            f"{cliff_projection.abs_delta_threshold:.1f}s past baseline"
         )
     else:
         cliff_section = (

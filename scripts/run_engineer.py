@@ -86,6 +86,15 @@ def main() -> int:
         help="Print the full user prompt sent to the LLM.",
     )
     parser.add_argument(
+        "--use-calibrated-thresholds",
+        action="store_true",
+        help=(
+            "Use the per-compound thresholds calibrated in Month 2 "
+            "(typically 0.5s — too aggressive for engineer use). "
+            "Default uses engineer-tuned thresholds (1.0/1.5/2.0)."
+        ),
+    )
+    parser.add_argument(
         "--clean-parquet",
         type=Path,
         default=PROCESSED_DIR / "clean_laps.parquet",
@@ -137,16 +146,28 @@ def main() -> int:
             print("Run with --help to see usage")
             return 1
 
-    # Load models + thresholds
+    # Load models. Thresholds are NOT loaded from the calibrated CSV by
+    # default — those values (all 0.5s) were optimized for the cliff-
+    # classifier's accuracy metric in Month 2, which is a different
+    # problem from what the engineer asks ("is the tire genuinely in
+    # the falling-off regime?"). Passing thresholds=None makes the
+    # engineer use ENGINEER_DEFAULT_THRESHOLDS from projection.py
+    # (SOFT=1.0s, MEDIUM=1.5s, HARD=2.0s).
     logger.info("Loading models from %s", MODELS_DIR)
     models, encoders = load_models_and_encoders(MODELS_DIR)
     if not models:
         logger.error("No trained models found. Run `python -m scripts.run_train` first.")
         return 1
 
-    thresholds = load_calibrated_thresholds(CLIFF_DIR / "calibrated_thresholds.csv")
-    if thresholds:
-        logger.info("Loaded calibrated thresholds: %s", thresholds)
+    thresholds = None
+    if args.use_calibrated_thresholds:
+        thresholds = load_calibrated_thresholds(CLIFF_DIR / "calibrated_thresholds.csv")
+        if thresholds:
+            logger.info("Using calibrated thresholds: %s", thresholds)
+        else:
+            logger.warning("No calibrated thresholds CSV found, falling back to engineer defaults.")
+    else:
+        logger.info("Using engineer-default thresholds (SOFT=1.0s, MEDIUM=1.5s, HARD=2.0s)")
 
     # Construct the LLM client
     if args.mock:
@@ -197,17 +218,20 @@ def main() -> int:
           f"(baseline {format_laptime(advisory.stint_state.driver_baseline)}, "
           f"deg {format_laptime(advisory.stint_state.degradation_delta, signed=True)})")
 
-    if advisory.cliff_projection.projected_cliff_lap:
+    cp = advisory.cliff_projection
+    if cp.already_at_cliff:
         print(
-            f"Cliff projected: lap {advisory.cliff_projection.projected_cliff_lap} "
-            f"({advisory.cliff_projection.laps_to_cliff} from now, "
-            f"window {advisory.cliff_projection.confidence_window[0]}–"
-            f"{advisory.cliff_projection.confidence_window[1]})"
+            f"Cliff: ALREADY CROSSED — tire degraded {cp.seed_lap_delta:+.3f}s "
+            f"vs {cp.abs_delta_threshold:.1f}s threshold"
+        )
+    elif cp.projected_cliff_lap:
+        print(
+            f"Cliff projected: lap {cp.projected_cliff_lap} "
+            f"({cp.laps_to_cliff} from now, "
+            f"window {cp.confidence_window[0]}–{cp.confidence_window[1]})"
         )
     else:
-        print(
-            f"Cliff projected: none within {advisory.cliff_projection.horizon_laps} laps"
-        )
+        print(f"Cliff projected: none within {cp.horizon_laps} laps")
     print("-" * 70)
     print("ADVICE:")
     print(advisory.advice_text)

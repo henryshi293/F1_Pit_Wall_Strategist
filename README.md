@@ -10,14 +10,14 @@ This repo currently includes Stages 1, 2, and Stage 3 Step 1 (the CLI race engin
 
 ## Project status
 
-| Stage | Deliverable |
-|---|---|
-| Stage 1 — Step 1 | FastF1 ingestion pipeline |
-| Stage 1 — Step 2 | Clean pace baseline + fuel correction |
-| Stage 2 — Step 1 | Per-compound degradation models |
-| Stage 2 — Step 2 | Cliff classifier (predict performance cliffs) |
-| Stage 3 — Step 1 | Gemini-powered Race Engineer (CLI) |
-| Stage 3 — Step 2 | Streamlit dashboard |
+| Stage | Deliverable | Status |
+|---|---|---|
+| Stage 1 — Step 1 | FastF1 ingestion pipeline | ✅ Complete |
+| Stage 1 — Step 2 | Clean pace baseline + fuel correction | ✅ Complete |
+| Stage 2 — Step 1 | Per-compound degradation models | ✅ Complete |
+| Stage 2 — Step 2 | Cliff classifier (predict performance cliffs) | ✅ Complete |
+| Stage 3 — Step 1 | Gemini-powered Race Engineer (CLI) | ✅ Complete |
+| Stage 3 — Step 2 | Streamlit dashboard | ⏳ Next |
 
 ## Headline results (v1)
 
@@ -219,6 +219,34 @@ ADVICE:
 - `max_output_tokens=1500` — generous headroom; a 400-token cap left earlier responses truncated mid-sentence
 - `temperature=0.4` — low to keep advice deterministic and tactical
 
+### Cliff thresholds: engineer-tuned vs calibrated
+
+The engineer uses hand-picked thresholds (`SOFT=1.0s`, `MEDIUM=1.5s`, `HARD=2.0s`) defined in `src/engineer/projection.py::ENGINEER_DEFAULT_THRESHOLDS`. These represent "the tire is genuinely in the falling-off regime."
+
+Stage 2's calibration step picked tighter values (~0.5s) optimized for the cliff-classifier's accuracy metric — appropriate for that evaluation, but too eager when used at random mid-stint moments by the engineer (it would classify a normal mid-stint lap as already-past-cliff).
+
+Pass `--use-calibrated-thresholds` to opt into the Stage 2 values explicitly:
+```bash
+python -m scripts.run_engineer --year 2024 --round 1 --driver VER --lap 30 --use-calibrated-thresholds
+```
+
+### Test harness
+
+```bash
+python -m scripts.test_engineer              # 10 scenarios, real Gemini (~2 min with rate-limit pacing)
+python -m scripts.test_engineer --mock       # No API calls, validates data pipeline only
+python -m scripts.test_engineer --scenarios 1 3 5   # Subset
+```
+
+Produces a markdown report at `data/processed/evaluations/engineer_tests.md` covering 10 unique races across the 2024 calendar, with stint state, race context, cliff projection, and Gemini's advice for each scenario. Re-runnable to detect regressions when the prompt or thresholds change. Includes 13s pacing between calls to stay under Gemini free-tier limits (5 RPM, 20 RPD).
+
+### Known limitations of the engineer
+
+- **Wet/mixed-condition races are out of domain.** Step 2's cleaning doesn't filter for laps with active rainfall or laps in the dry-to-wet transition zone. The model treats a damp lap as if it were a dry one, which produces misleading "cliff at next lap" predictions during weather chaos. Scenario 9 in the test harness is a deliberate boundary test demonstrating this. Real F1 strategy software has separate models for wet/inter compounds; building one is its own project.
+- **No-cliff stints with low pace baseline.** When a driver's `DriverBaseline` is set by 3 unusually-fast laps, normal mid-stint pace can register as +1.5s degradation when the tire is actually fine. The engineer-tuned thresholds (1.0/1.5/2.0) absorb most of this, but edge cases remain.
+- **Gemini-specific quirks**: the model occasionally hallucinates corner numbers ("Turn 3 and Turn 10") that match circuit features but weren't in the prompt. Harmless flavor, but worth knowing if you ever quote the advice verbatim.
+- **Free-tier API limits.** Gemini Flash free tier is 5 RPM / 20 RPD. The test harness paces calls to fit, but for the upcoming Streamlit dashboard, expect to hit limits during heavy live-sim use.
+
 ---
 
 ## Project structure
@@ -261,6 +289,7 @@ pit-wall-strategist/
 │   ├── run_cliff.py                   # Cliff CLI
 │   ├── smoke_test_engineer.py         # Race-engineer test (mock LLM)
 │   ├── run_engineer.py                # Race-engineer CLI (Gemini)
+│   ├── test_engineer.py               # 10-scenario integration test (real Gemini)
 │   └── verify_data.py                 # Quick data integrity check
 ├── data/
 │   ├── cache/                         # FastF1 cache (gitignored)
