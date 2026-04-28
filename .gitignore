@@ -1,21 +1,33 @@
+# Python
 __pycache__/
-*.py[cod]
-*.egg-info/
+*.pyc
+*.pyo
+*.pyd
 .venv/
 venv/
-env/
+*.egg-info/
 
-# FastF1 cache — huge, regeneratable, don't check in
-data/cache/
-data/raw/*.parquet
-data/processed/*.parquet
-logs/
-
-# IDE
-.vscode/
+# JetBrains IDE
 .idea/
-.ipynb_checkpoints/
+
+# VSCode
+.vscode/
 
 # OS
 .DS_Store
 Thumbs.db
+desktop.ini
+
+# Project data (regenerable)
+data/cache/
+data/raw/*.parquet
+data/processed/
+data/models/
+logs/
+
+# Notebook artifacts
+.ipynb_checkpoints/
+
+# Environment files
+.env
+*.env
