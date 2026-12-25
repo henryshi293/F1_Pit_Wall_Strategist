@@ -1,4 +1,4 @@
-# F1 Pit Wall Strategist
+# Pit Wall Strategist
 
 [![tests](https://github.com/henryshi293/F1_Pit_Wall_Strategist/actions/workflows/tests.yml/badge.svg?branch=master)](https://github.com/henryshi293/F1_Pit_Wall_Strategist/actions/workflows/tests.yml)
 
