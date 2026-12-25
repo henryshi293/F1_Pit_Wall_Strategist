@@ -1,6 +1,6 @@
 # Pit Wall Strategist
 
-[![tests](https://github.com/henryshi293/F1_Pit_Wall_Strategist/actions/workflows/tests.yml/badge.svg?branch=master)](https://github.com/henryshi293/F1_Pit_Wall_Strategist/actions/workflows/tests.yml)
+[![tests](https://github.com/henryshi293/Pit_Wall_Strategist/actions/workflows/tests.yml/badge.svg?branch=master)](https://github.com/henryshi293/Pit_Wall_Strategist/actions/workflows/tests.yml)
 
 Predicts Formula 1 tyre degradation from six seasons of race data, and turns the prediction into pit-stop advice through a Gemini-powered race engineer and a Streamlit dashboard.
 
@@ -46,8 +46,8 @@ For Charles Leclerc on lap 45 at Monaco in 2024, on 44-lap-old hard tyres:
 Needs Python 3.10 or newer.
 
 ```bash
-git clone https://github.com/henryshi293/F1_Pit_Wall_Strategist.git
-cd F1_Pit_Wall_Strategist
+git clone https://github.com/henryshi293/Pit_Wall_Strategist.git
+cd Pit_Wall_Strategist
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
