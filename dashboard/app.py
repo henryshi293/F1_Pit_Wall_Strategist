@@ -165,13 +165,16 @@ if not available_laps:
     st.stop()
 
 min_lap, max_lap = min(available_laps), max(available_laps)
-selected_lap = st.sidebar.slider(
-    "Lap", min_value=min_lap, max_value=max_lap,
-    value=st.session_state.get("last_lap", min_lap + 5)
-    if min_lap + 5 <= max_lap else min_lap,
-    key="lap_slider",
+# Streamlit ignores a slider's `value` once its key has state, and forbids
+# writing to that key after the slider exists. So live-sim leaves the next
+# lap in `next_lap`, and it is applied here, before the slider is created.
+lap = st.session_state.pop(
+    "next_lap", st.session_state.get("lap_slider", min_lap + 5)
 )
-st.session_state["last_lap"] = selected_lap
+st.session_state.lap_slider = min(max(lap, min_lap), max_lap)
+selected_lap = st.sidebar.slider(
+    "Lap", min_value=min_lap, max_value=max_lap, key="lap_slider",
+)
 
 # Live-sim play/pause controls
 st.sidebar.divider()
@@ -447,10 +450,11 @@ if (
 if st.session_state.playing:
     if selected_lap < max_lap:
         time.sleep(play_speed)
-        # Advance the slider via session_state for next rerun
-        next_lap = min(selected_lap + 1, max_lap)
-        st.session_state["last_lap"] = next_lap
-        # The slider's `value` arg picks up last_lap on the next rerun
+        # Skip pruned laps (pit stops, safety car): they have nothing to
+        # show, and the page would stop there and end the playback.
+        st.session_state.next_lap = min(
+            lap for lap in available_laps if lap > selected_lap
+        )
         st.rerun()
     else:
         # End of race — auto-pause
