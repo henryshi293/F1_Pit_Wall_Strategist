@@ -31,3 +31,8 @@ logs/
 # Environment files
 .env
 *.env
+
+# Test and model artifacts
+.pytest_cache/
+*.joblib
+*.pt
