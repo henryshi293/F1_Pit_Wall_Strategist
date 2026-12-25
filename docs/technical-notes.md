@@ -188,7 +188,7 @@ Opens an interactive web app at `http://localhost:8501` where you can browse all
 **Two interaction modes:**
 
 - **Replay mode (default)**: drag the lap slider; the metric cards, chart, and cliff projection update instantly. The engineer panel does NOT auto-update — click "🏁 Ask Engineer" to fire a single Gemini call for the current lap. This keeps API spend predictable.
-- **Live-sim mode**: ▶ Play is meant to advance the slider 1 lap every 0.5–3.0 seconds and pause at the end of the race. **Known issue:** with current Streamlit versions (seen on 1.69) the lap does not advance.
+- **Live-sim mode**: hit ▶ Play and the slider auto-advances to the next clean lap every 0.5–3.0 seconds, skipping pruned laps such as pit stops. The model and chart update on every lap (free); the engineer panel still requires a manual click. Auto-pauses at end of race.
 
 **Cost-conscious design.** Even with billing enabled, every Gemini call costs real money. The dashboard:
 - Caches data and models once on app start (`@st.cache_resource`) — first launch ~5s, subsequent interactions instant
